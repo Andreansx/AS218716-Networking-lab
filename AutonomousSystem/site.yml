@@ -23,9 +23,14 @@
     - name: make sure nginx is installed
       ansible.builtin.apt:
         name: nginx
-        state: present
+        state: latest
+      notify: Restart ngnix
   handlers:
     - name: Reload nftables
       ansible.builtin.service:
         name: nftables
         state: reloaded
+    - name: Restart ngnix
+      ansible.builtin.service:
+        name: nginx
+        state: restarted

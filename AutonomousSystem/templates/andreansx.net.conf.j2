@@ -10,13 +10,16 @@ server {
     listen [2a06:9801:1514:a::1]:80;
     listen {{ ipv4 }}:80;
     server_name andreansx.net;
+    server_tokens off;
     return 301 https://$host$request_uri;
 }
 
 server {
-    listen [2a06:9801:1514:a::1]:443 ssl http2;
-    listen {{ ipv4 }}:443 ssl http2;
+    # removed listening on http2 because of the recent CVEs and the lack of a patch for now
+    listen [2a06:9801:1514:a::1]:443 ssl;
+    listen {{ ipv4 }}:443 ssl;
     server_name andreansx.net;
+    server_tokens off;
     add_header X-Served-By "{{ inventory_hostname }}" always;
     ssl_certificate     /etc/nginx/tls/andreansx.net.crt;
     ssl_certificate_key /etc/nginx/tls/andreansx.net.key;
